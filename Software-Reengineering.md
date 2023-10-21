@@ -1,0 +1,7 @@
+In software development, reengineering refers to the adaptation of a software system (computer programs), usually with unchanged functionality, often to improve software quality. Implementation of new requirements may start with a software reengineering phase that removes deficits of the systems with regards to the new requirements. After this initial phase actually implementing the new requirements should be easier. Also when porting a software system on another platform software reengineering is frequently involved.
+
+The term refactoring has a similar meaning to reengineering but, in contrast, refers to quality-improving adjustments at a lower level of abstraction that can be partially automated. A refactoring can thus be part of a reengineering.
+
+Software reengineering to improve software quality is often necessary, in order to ensure the quality and maintainability of the software in the long term, since in many cases in the course of the time the software quality dwindles due to many accomplished functional adjustments. This is also called software aging.
+
+(based on: https://de.wikipedia.org/w/index.php?title=Reengineering_(Software)&oldid=211639868](https://de.wikipedia.org/wiki/Reengineering_(Software))
