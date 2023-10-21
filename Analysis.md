@@ -1,6 +1,6 @@
 Jareento supports the efficient analysis of (large) Java software systems. Various tools collect information of the system and store the data persistently to be used for subsequent, custom analysis steps.
 
-# Access the Analysis API
+# Analysis API
 
 Use `JavaAnalysisAPI` to access Jareento's analysis features.
 
@@ -19,13 +19,19 @@ public class ClassUsingTheJavaAnalysisAPI {
 
 The field `javaAnalysisAPI` will later be used to access the API methods.
 
+# `JavaAnalysisProject`
+
+A central term when doing Java analysis with Jareento is the `JavaAnalysisProject`. This
+entity holds analysis information collected from a given set of source code and dependencies.
+It is your main "entry point" to access analysis information.
+
 # Project Configuration
 
-Before you start an analysis you need to specify "what" you want to analyse. To do so you create a 
-`JavaAnalysisProjectConfiguration` that includes information like where the Java source code is 
-located to be analysed, what are dependencies to consider etc..
+Before you start an analysis you need to specify "what" you want to analyse, i.e. what should be part
+of your `JavaAnalysisProject`. To do so you create a `JavaAnalysisProjectConfiguration` that includes 
+information like where the Java source code to analyse is located, what dependencies need to be considered etc..
 
-The following blocks contains an example how a `JavaAnalysisProjectConfiguration` may be created
+The following block contains an example how to create a `JavaAnalysisProjectConfiguration`
 when the code to analyse is in a Maven project.
 
 ```
@@ -41,3 +47,17 @@ JavaAnalysisProjectConfiguration projectConfiguration =
 ```
 (Other `JavaAnalysisProjectConfiguration` factory methods exist in case the source code to analyse is not
 part of a Maven project. See `JavaAnalysisAPI`'s JavaDoc for details.)
+
+# Storage
+
+Once you have created a `JavaAnalysisProjectConfiguration` you need to specify where information collected
+on the `JavaAnalysisProject` should be stored. By default, Jareento puts the information in a storage 
+directory in the local filesystem. With code like this you specify the necessary details:
+
+```
+File storageDir = ...; // the directory to use for the storage 
+JavaAnalysisProjectStorage storage =
+        javaAnalysisAPI.javaAnalysisProjectStorage(storageDir.toURI());
+```
+Notice: you may use the same storage for multiple projects.
+
